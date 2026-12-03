@@ -21,18 +21,13 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: "1.4.4"
-      - name: Install dependencies and reconcile lockfile
-        run: bun install --no-frozen-lockfile
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
       - name: Build
         run: bun run build
       - name: Validate Worker bundle without deploying
         run: bun run deploy:check
-      - name: Emit lockfile for repository reconciliation
-        run: |
-          echo 'LOCKFILE_BASE64_BEGIN'
-          base64 -w 120 bun.lock
-          echo 'LOCKFILE_BASE64_END'
-      - name: Save reconciled lockfile
+      - name: Save validated lockfile
         uses: actions/upload-artifact@v4
         with:
           name: cloudflare-bun-lock

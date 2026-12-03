@@ -12,15 +12,15 @@ Branch: `migration/cloudflare`. A branch `main` e o domínio atual devem permane
 ## Validação antes de publicar
 
 1. Use Node.js 22 atualizado e Bun 1.4.4.
-2. Execute `bun install --no-frozen-lockfile` para reconciliar o lockfile existente com as novas dependências.
+2. Execute `bun install --frozen-lockfile` para instalar as dependências registradas.
 3. Execute `bun run build` e `bun run deploy:check` (dry-run, sem publicação).
-4. Revise e registre o `bun.lock` atualizado na branch antes de tornar a instalação congelada obrigatória.
+4. O `bun.lock` reconciliado foi gerado pelo workflow de migração e registrado nesta branch.
 5. O workflow Cloudflare migration check testa somente esta branch, sem credenciais de publicação.
 
 ## Cloudflare Workers Builds
 
 Crie um Worker separado, sem domínio personalizado. Conecte apenas este repositório, selecionando a branch de migração para este Worker isolado.
-Após validar o lockfile, use `bun run build` como build e `bunx wrangler deploy` como deploy.
+Após a validação do build com lockfile congelado, use `bun run build` como build e `bunx wrangler deploy` como deploy.
 Não conecte a branch main nem altere DNS durante esta etapa.
 
 ## Checklist de aceite
