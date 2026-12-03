@@ -23,6 +23,14 @@ Crie um Worker separado, sem domínio personalizado. Conecte apenas este reposit
 Após a validação do build com lockfile congelado, use `bun run build` como build e `bunx wrangler deploy` como deploy.
 Não conecte a branch main nem altere DNS durante esta etapa.
 
+## Registro da primeira publicação de teste — 03/12/2026
+
+- Worker isolado `bolanet-muito-mais` conectado ao repositório.
+- Branch de publicação: `migration/cloudflare`.
+- Build: `bun run build`; deploy: `bunx wrangler deploy`; raiz: `/`.
+- Três validações GitHub Actions aprovadas antes deste commit; última validação com lockfile congelado em `bf1ab0d`.
+- Este commit de documentação solicita o primeiro build automático após a configuração do Worker. Conferir o resultado no painel Cloudflare antes de associar qualquer domínio.
+
 ## Checklist de aceite
 
 - Home carrega e hidrata; sem erro 500.
