@@ -4,7 +4,7 @@ Branch: `migration/cloudflare`. A branch `main` e o domínio atual devem permane
 
 ## Configuração inicial
 
-- Worker: `bolanet-site-preview`.
+- Worker: `bolanet-muito-mais`.
 - TanStack Start com o plugin oficial da Cloudflare para Vite.
 - Mantidos o servidor SSR personalizado, middleware e componentes do site.
 - Nenhuma rota ou domínio de produção configurado.
