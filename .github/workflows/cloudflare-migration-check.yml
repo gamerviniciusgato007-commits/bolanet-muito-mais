@@ -1,0 +1,35 @@
+name: Cloudflare migration check
+
+on:
+  push:
+    branches: ["migration/cloudflare"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Install dependencies and reconcile lockfile
+        run: bun install --no-frozen-lockfile
+      - name: Build
+        run: bun run build
+      - name: Validate Worker bundle without deploying
+        run: bun run deploy:check
+      - name: Save reconciled lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-bun-lock
+          path: bun.lock
+          retention-days: 7
