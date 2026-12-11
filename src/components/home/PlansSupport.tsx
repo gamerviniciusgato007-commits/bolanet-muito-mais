@@ -180,56 +180,6 @@ export function Planos() {
   );
 }
 
-// fi = feature index, pi = plan index
-function cellContent(fi: number, pi: number): React.ReactNode {
-  if (fi === 0) return <span className="text-xs font-black text-primary sm:text-sm">{pi === 0 ? "500 Mbps" : "750 Mbps"}</span>;
-  return <Check className="text-primary" />;
-}
-
-const allFeatures = [
-  "Velocidade",
-  "Telemedicina",
-  "+150 canais de TV",
-  "Clube Bolanet — Carteirinha",
-  "Instalação incluída",
-  "Atendimento via WhatsApp",
-];
-
-export function Comparador() {
-  const planNames = ["Bolanet Essencial\nR$99,90", "Bolanet Premium\nR$119,90"];
-
-  return (
-    <section className="py-18 sm:py-24">
-      <div className="section-shell">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="display-title text-center text-3xl sm:text-5xl">Compare e escolha</h2>
-          <div className="mt-9 overflow-x-auto">
-            <div className="min-w-[560px] overflow-hidden rounded-lg border border-border">
-              <div className="grid grid-cols-[minmax(0,1.4fr)_repeat(2,1fr)] bg-primary p-4 text-xs font-black text-primary-foreground sm:text-sm">
-                <span>Benefício</span>
-                {planNames.map((name, i) => (
-                  <span key={name} className={`text-center ${i >= 1 && i <= 2 ? "text-highlight" : ""}`}>{name}</span>
-                ))}
-              </div>
-              {allFeatures.map((feature, fi) => (
-                <div key={feature} className="grid grid-cols-[minmax(0,1.4fr)_repeat(2,1fr)] items-center border-t border-border p-4 text-xs sm:text-sm">
-                  <strong className="min-w-0 pr-2">{feature}</strong>
-                  {planNames.map((_, pi) => (
-                    <span key={pi} className="flex justify-center">
-                      {cellContent(fi, pi)}
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-          <p className="mt-3 text-center text-sm font-bold text-muted-foreground">Consulte valores e disponibilidade pelo WhatsApp — nossa equipe responde rápido.</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function simulateCoverageLookup(_query: string) {
   return "Recebemos sua consulta. Um especialista Bolanet confirmará a disponibilidade para este endereço.";
 }
@@ -293,7 +243,7 @@ export function ProvaSocial() {
           <p className="font-extrabold uppercase text-primary">Quem vive a experiência Bolanet</p>
           <h2 className="display-title mt-3 text-4xl sm:text-5xl">Histórias de quem está conectado</h2>
         </div>
-        <div className="mt-9 grid gap-4 md:grid-cols-3">
+        <div className="mt-9 grid gap-4 md:grid-cols-2">
           {[
             {
               text: "Bola Net é uma ótima provedora. Estão sempre dispostos a ajudar com respostas instantâneas e atendimento humanizado. Eu trabalho com internet e eles nunca me deixaram na mão. ÓTIMO SERVIÇO.",
@@ -304,11 +254,6 @@ export function ProvaSocial() {
               text: "Gostaria de agradecer o serviço de vocês. Muita qualidade em todo o processo. Agradecimento especial ao Marcos e ao Cleber, técnicos que instalaram e arrumaram minha conexão quando deu problema. Vocês estão de parabéns!",
               author: "Cliente via WhatsApp",
               via: "WhatsApp",
-            },
-            {
-              text: "Eu queroo! É boom de mais ser cliente — ter uma ótima internet e ainda participar de sorteio! 😍",
-              author: "@marcely_cardoso09",
-              via: "Instagram",
             },
           ].map((t, i) => (
             <div key={i} className="flex min-h-48 flex-col justify-between rounded-lg border border-primary/20 bg-background p-6">

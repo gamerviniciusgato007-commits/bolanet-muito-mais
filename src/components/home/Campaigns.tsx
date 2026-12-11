@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { BadgePercent, Check, Dumbbell, Eye, HeartPulse, Pill, Scissors, ShieldCheck, ShoppingBag, Sparkles, Stethoscope, Utensils, Wrench, X } from "lucide-react";
+import { BadgePercent, Dumbbell, Eye, HeartPulse, Pill, Scissors, ShoppingBag, Sparkles, Stethoscope, Utensils, Wrench, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -20,8 +20,16 @@ export function TV() {
 const categories = [[Utensils,"Restaurantes"],[Pill,"Farmácias"],[Dumbbell,"Academias"],[HeartPulse,"Pet shops"],[Eye,"Óticas"],[Sparkles,"Salões"],[Scissors,"Barbearias"],[Wrench,"Oficinas"],[Stethoscope,"Clínicas"],[ShoppingBag,"Comércio local"]] as const;
 
 function DigitalCard() {
-  const dots = Array.from({length: 64}, (_, i) => ((i * 17 + Math.floor(i / 8) * 7) % 5) < 2);
-  return <div className="relative mx-auto aspect-[1.58/1] w-full max-w-md overflow-hidden rounded-lg bg-primary p-6 text-primary-foreground shadow-brand"><div className="absolute -right-14 -top-14 h-40 w-40 rounded-full border-[22px] border-highlight"/><img src="/logo.png" alt="Bolanet" className="relative h-auto w-32 brightness-0 invert"/><p className="mt-5 text-xs font-extrabold uppercase text-highlight">Clube Bolanet</p><p className="mt-1 text-xl font-black">MARIA EXEMPLO</p><span className="mt-3 inline-flex items-center gap-1 rounded-full bg-highlight px-3 py-1 text-[10px] font-black uppercase text-highlight-foreground"><Check className="h-3 w-3"/> Cliente ativo</span><div aria-label="QR code decorativo" className="absolute bottom-5 right-5 grid h-18 w-18 grid-cols-8 gap-px bg-background p-1">{dots.map((on,i)=><span key={i} className={on ? "bg-primary" : "bg-background"}/>)}</div></div>;
+  return (
+    <div className="relative mx-auto flex aspect-[1.58/1] w-full max-w-md flex-col justify-between overflow-hidden rounded-lg bg-primary p-6 text-primary-foreground shadow-brand">
+      <div aria-hidden="true" className="absolute -right-14 -top-14 h-40 w-40 rounded-full border-[22px] border-highlight" />
+      <img src="/logo.png" alt="Bolanet" className="relative h-auto w-32 brightness-0 invert" />
+      <div className="relative">
+        <p className="text-xs font-extrabold uppercase text-highlight">Clube Bolanet</p>
+        <p className="mt-1 text-xl font-black">Carteirinha de benefícios</p>
+      </div>
+    </div>
+  );
 }
 
 function ClubeModal({ onClose }: { onClose: () => void }) {
