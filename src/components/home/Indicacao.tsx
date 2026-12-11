@@ -72,7 +72,7 @@ export function IndicacaoDestaque() {
         <div className="flex items-center gap-3">
           <Gift aria-hidden="true" className="h-6 w-6 shrink-0 text-primary" />
           <p className="text-sm leading-snug text-primary">
-            <strong className="block text-base">Indique e ganhe R$ 100.</strong>
+            <strong className="display-title block text-lg leading-tight sm:text-xl">Indique e ganhe R$ 100.</strong>
             A cada instalação confirmada.
           </p>
         </div>
