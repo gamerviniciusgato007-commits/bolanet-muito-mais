@@ -4,13 +4,11 @@ import { Button } from "@/components/ui/button";
 import telemedicinaAsset from "@/assets/bolanet-telemedicina.png.asset.json";
 import internetAsset from "@/assets/bolanet-internet.png.asset.json";
 import tvAsset from "@/assets/bolanet-tv.png.asset.json";
-import monitoramentoAsset from "@/assets/bolanet-monitoramento.png.asset.json";
 
 const slides = [
   { src: telemedicinaAsset.url, alt: "Telemedicina Bolanet: atendimento médico sem sair de casa" },
   { src: internetAsset.url, alt: "Internet Bolanet sem limite de velocidade" },
   { src: tvAsset.url, alt: "Bolanet com 150 canais de TV para toda a família" },
-  { src: monitoramentoAsset.url, alt: "Monitoramento Bolanet 24 horas com gravação na nuvem" },
 ];
 
 export function HighlightsCarousel() {

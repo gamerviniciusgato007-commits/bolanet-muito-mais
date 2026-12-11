@@ -1,13 +1,11 @@
-import { ArrowRight, BadgePercent, BookOpen, Check, HeartPulse, MonitorPlay, ShieldCheck, Wifi } from "lucide-react";
+import { ArrowRight, BadgePercent, Check, HeartPulse, MonitorPlay, Wifi } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const benefits = [
   { label: "Internet sem limites", icon: Wifi },
   { label: "Médicos online", icon: HeartPulse },
   { label: "+150 canais", icon: MonitorPlay },
-  { label: "Cursos online", icon: BookOpen },
   { label: "Clube de descontos", icon: BadgePercent },
-  { label: "Câmera + gravação na nuvem", icon: ShieldCheck },
 ];
 
 export function Hero() {
@@ -24,8 +22,6 @@ export function Hero() {
             <li className="flex items-center gap-3 border-b border-primary-foreground/20 py-2.5 text-sm font-bold"><Wifi className="h-5 w-5 shrink-0 text-highlight" />Internet sem limite de velocidade</li>
             <li className="flex items-center gap-3 border-b border-primary-foreground/20 py-2.5 text-sm font-bold"><HeartPulse className="h-5 w-5 shrink-0 text-highlight" />Atendimento médico sem sair de casa</li>
             <li className="flex items-center gap-3 border-b border-primary-foreground/20 py-2.5 text-sm font-bold"><MonitorPlay className="h-5 w-5 shrink-0 text-highlight" />Mais de 150 canais de TV</li>
-            <li className="flex items-center gap-3 border-b border-primary-foreground/20 py-2.5 text-sm font-bold"><BookOpen className="h-5 w-5 shrink-0 text-highlight" />Plataforma de cursos de plantas</li>
-            <li className="flex items-center gap-3 border-b border-primary-foreground/20 py-2.5 text-sm font-bold sm:col-span-2"><ShieldCheck className="h-5 w-5 shrink-0 text-highlight" />Sua casa vigiada 24h por dia</li>
           </ul>
           <Button asChild size="lg" variant="heroOutline" className="mt-6 hidden lg:inline-flex"><a href="#cobertura">Consultar cobertura <ArrowRight /></a></Button>
         </div>
@@ -40,8 +36,6 @@ export function Hero() {
               <li className="flex gap-1.5"><Check className="h-4 w-4 shrink-0 text-primary" />Telemedicina — Médicos Online</li>
               <li className="flex gap-1.5"><Check className="h-4 w-4 shrink-0 text-primary" />+150 canais de TV</li>
               <li className="flex gap-1.5"><Check className="h-4 w-4 shrink-0 text-primary" />Clube Bolanet — Carteirinha física e digital</li>
-              <li className="flex gap-1.5"><Check className="h-4 w-4 shrink-0 text-primary" />Cursos online de plantas</li>
-              <li className="flex gap-1.5 text-primary"><Check className="h-4 w-4 shrink-0" />+ Câmera 24h por R$20/mês</li>
             </ul>
             <Button asChild size="lg" className="mt-auto w-full px-2 text-xs sm:text-sm"><a href="#planos">Assinar Essencial</a></Button>
           </article>
@@ -55,8 +49,6 @@ export function Hero() {
               <li className="flex gap-1.5"><Check className="h-4 w-4 shrink-0 text-primary" />Telemedicina — Médicos Online</li>
               <li className="flex gap-1.5"><Check className="h-4 w-4 shrink-0 text-primary" />+150 canais de TV</li>
               <li className="flex gap-1.5"><Check className="h-4 w-4 shrink-0 text-primary" />Clube Bolanet — Carteirinha física e digital</li>
-              <li className="flex gap-1.5"><Check className="h-4 w-4 shrink-0 text-primary" />Cursos online de plantas</li>
-              <li className="flex gap-1.5 text-primary"><Check className="h-4 w-4 shrink-0" />+ Câmera 24h por R$20/mês</li>
             </ul>
             <Button asChild size="lg" variant="sunshine" className="mt-auto w-full px-2 text-xs sm:text-sm"><a href="#planos">Assinar Premium</a></Button>
           </article>
@@ -67,7 +59,7 @@ export function Hero() {
 }
 
 export function BenefitsBar() {
-  return <section aria-label="Benefícios incluídos" className="bg-primary py-6 text-primary-foreground"><div className="section-shell grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">{benefits.map(({label, icon: Icon}) => <div key={label} className="flex min-w-0 items-center gap-3"><Icon className="h-6 w-6 shrink-0 text-highlight"/><span className="text-xs font-extrabold leading-tight">{label}</span></div>)}</div></section>;
+  return <section aria-label="Benefícios incluídos" className="bg-primary py-6 text-primary-foreground"><div className="section-shell grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-4">{benefits.map(({label, icon: Icon}) => <div key={label} className="flex min-w-0 items-center gap-3"><Icon className="h-6 w-6 shrink-0 text-highlight"/><span className="text-xs font-extrabold leading-tight">{label}</span></div>)}</div></section>;
 }
 
 export function BenefitsMosaic() {
@@ -75,9 +67,7 @@ export function BenefitsMosaic() {
     { title: "Internet", text: "Sem limites", image: "/hero.png", cls: "md:col-span-2 md:row-span-2" },
     { title: "Saúde", text: "Médicos online", image: "/medicos.png", cls: "md:col-span-1" },
     { title: "Entretenimento", text: "+150 canais", image: "/tv.png", cls: "md:col-span-1" },
-    { title: "Conhecimento", text: "Cursos online", image: "/cursos.png", cls: "md:col-span-1" },
-    { title: "Economia", text: "Clube Bolanet", image: "/clube.png", cls: "md:col-span-1" },
-    { title: "Segurança", text: "Câmera com gravação na nuvem", image: "/monitoramento.png", cls: "md:col-span-2" },
+    { title: "Economia", text: "Clube Bolanet", image: "/clube.png", cls: "md:col-span-2" },
   ];
   return (
     <section id="beneficios" className="py-18 sm:py-24">

@@ -1,4 +1,4 @@
-const links = ["Planos","Benefícios","Médicos Online","TV","Cursos","Clube Bolanet","Monitoramento","Cobertura"];
+const links = ["Planos","Benefícios","Médicos Online","TV","Clube Bolanet","Cobertura"];
 const service = [
   { label: "Área do Cliente", href: "https://bolanet.sistemagesprov.com.br/central" },
   { label: "Suporte", href: "#suporte" },

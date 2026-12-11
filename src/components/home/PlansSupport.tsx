@@ -83,9 +83,7 @@ const plans: PlanDef[] = [
       "Telemedicina — Médicos Online",
       "+150 canais de TV",
       "Clube Bolanet — Carteirinha física e digital",
-      "Cursos online de plantas",
       "Atendimento via WhatsApp",
-      "Câmera 24h de vigilância (adicional R$20/mês)",
     ],
   },
   {
@@ -100,9 +98,7 @@ const plans: PlanDef[] = [
       "Telemedicina — Médicos Online",
       "+150 canais de TV",
       "Clube Bolanet — Carteirinha física e digital",
-      "Cursos online de plantas",
       "Atendimento via WhatsApp",
-      "Câmera 24h de vigilância (adicional R$20/mês)",
     ],
   },
 ];
@@ -187,7 +183,6 @@ export function Planos() {
 // fi = feature index, pi = plan index
 function cellContent(fi: number, pi: number): React.ReactNode {
   if (fi === 0) return <span className="text-xs font-black text-primary sm:text-sm">{pi === 0 ? "500 Mbps" : "750 Mbps"}</span>;
-  if (fi === 7) return <span className="text-[10px] font-black text-primary sm:text-xs">+R$20</span>;
   return <Check className="text-primary" />;
 }
 
@@ -196,10 +191,8 @@ const allFeatures = [
   "Telemedicina",
   "+150 canais de TV",
   "Clube Bolanet — Carteirinha",
-  "Cursos de plantas",
   "Instalação incluída",
   "Atendimento via WhatsApp",
-  "Câmera 24h de vigilância",
 ];
 
 export function Comparador() {
@@ -230,7 +223,6 @@ export function Comparador() {
               ))}
             </div>
           </div>
-          <p className="mt-4 text-center text-xs text-muted-foreground">* A câmera de vigilância é um adicional de R$20/mês disponível em qualquer plano.</p>
           <p className="mt-3 text-center text-sm font-bold text-muted-foreground">Consulte valores e disponibilidade pelo WhatsApp — nossa equipe responde rápido.</p>
         </div>
       </div>
@@ -336,12 +328,12 @@ export function ProvaSocial() {
 
 const faqs = [
   ["Quais planos a Bolanet oferece?", "A Bolanet tem dois planos: Bolanet Essencial (até 500 Mbps por R$99,90/mês) e Bolanet Premium (até 750 Mbps por R$119,90/mês). Os dois incluem os mesmos benefícios — a diferença é só a velocidade. Fale com a gente pelo WhatsApp e indicamos o melhor para você."],
-  ["Qual a diferença entre o Bolanet Essencial e o Bolanet Premium?", "A diferença é a velocidade: 500 Mbps no Essencial ou 750 Mbps no Premium. Os benefícios incluídos são idênticos nos dois planos — Telemedicina, +150 canais de TV, Clube Bolanet com carteirinha, cursos online e câmera de vigilância disponível como adicional."],
-  ["O que está incluído nos dois planos?", "Ambos os planos incluem: instalação, Telemedicina (Médicos Online), +150 canais de TV, Clube Bolanet com carteirinha física e digital, cursos online de plantas e atendimento via WhatsApp. A câmera 24h de vigilância está disponível como adicional por R$20/mês."],
+  ["Qual a diferença entre o Bolanet Essencial e o Bolanet Premium?", "A diferença é a velocidade: 500 Mbps no Essencial ou 750 Mbps no Premium. Os benefícios incluídos são idênticos nos dois planos — Telemedicina, +150 canais de TV, Clube Bolanet com carteirinha."],
+  ["O que está incluído nos dois planos?", "Ambos os planos incluem: instalação, Telemedicina (Médicos Online), +150 canais de TV, Clube Bolanet com carteirinha física e digital e atendimento via WhatsApp."],
   ["Como funciona a Telemedicina?", "Com a Telemedicina Bolanet você tem acesso a consultas médicas online sem sair de casa. Está incluída nos dois planos, sem custo adicional."],
   ["Como acesso os mais de 150 canais de TV?", "Os detalhes de acesso são informados pela equipe Bolanet no momento da instalação. O benefício está incluso nos dois planos, sem custo adicional."],
   ["Como funciona o Clube Bolanet?", "Você recebe uma carteirinha física e digital, apresenta em estabelecimentos parceiros e garante descontos exclusivos. Incluso nos dois planos."],
-  ["Como funciona a câmera de vigilância?", "A câmera é um adicional opcional por R$20/mês, disponível para qualquer plano. Com ela você monitora sua casa 24 horas por dia, com imagens gravadas e acessíveis na nuvem."],
+  ["O monitoramento por câmera está disponível?", "O serviço de monitoramento por câmera está temporariamente indisponível para contratação."],
   ["Como verifico se a Bolanet atende meu endereço?", "Informe seu nome e CEP nesta página — nossa equipe confirma a disponibilidade pelo WhatsApp em minutos."],
   ["Como é feita a instalação?", "A instalação é inclusa nos dois planos, sem custo. Nossa equipe ténica agenda o horário mais conveniente para você."],
 ];

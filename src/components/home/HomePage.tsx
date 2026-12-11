@@ -1,6 +1,6 @@
 import { Header, WhatsAppFloat } from "./Header";
 import { BenefitsBar, BenefitsMosaic, Hero } from "./HeroBenefits";
-import { Clube, Cursos, Medicos, Monitoramento, TV } from "./Campaigns";
+import { Clube, Medicos, TV } from "./Campaigns";
 import { Cobertura, Comparador, FAQ, Planos, ProvaSocial } from "./PlansSupport";
 import { Indicacao } from "./Indicacao";
 import { Footer } from "./Footer";
@@ -17,9 +17,7 @@ export function HomePage() {
         <BenefitsMosaic />
         <Medicos />
         <TV />
-        <Cursos />
         <Clube />
-        <Monitoramento />
         <Planos />
         <Comparador />
         <Cobertura />
