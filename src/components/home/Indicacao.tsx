@@ -65,6 +65,25 @@ function IndicacaoModal({ onClose }: { onClose: () => void }) {
   );
 }
 
+export function IndicacaoDestaque() {
+  return (
+    <aside aria-label="Programa de indicação" className="border-b border-primary/10 bg-brand-soft py-4">
+      <div className="section-shell flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+        <div className="flex items-center gap-3">
+          <Gift aria-hidden="true" className="h-6 w-6 shrink-0 text-primary" />
+          <p className="text-sm leading-snug text-primary">
+            <strong className="block text-base">Indique e ganhe R$ 100.</strong>
+            A cada instalação confirmada.
+          </p>
+        </div>
+        <Button asChild variant="outline" size="sm">
+          <a href="#indicacao">Quero indicar alguém</a>
+        </Button>
+      </div>
+    </aside>
+  );
+}
+
 export function Indicacao() {
   const [open, setOpen] = useState(false);
 

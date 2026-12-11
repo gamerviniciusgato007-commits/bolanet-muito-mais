@@ -1,14 +1,34 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import telemedicinaAsset from "@/assets/bolanet-telemedicina.png.asset.json";
 import internetAsset from "@/assets/bolanet-internet.png.asset.json";
-import tvAsset from "@/assets/bolanet-tv.png.asset.json";
 
-const slides = [
-  { src: telemedicinaAsset.url, alt: "Telemedicina Bolanet: atendimento médico sem sair de casa" },
+type Slide = {
+  src: string;
+  alt: string;
+  copy?: { heading: string; emphasis: string; description: string };
+};
+
+const slides: Slide[] = [
+  {
+    src: "/destaque-telemedicina.webp",
+    alt: "Mulher em consulta médica por videochamada no tablet",
+    copy: {
+      heading: "Telemedicina",
+      emphasis: "Atendimento médico sem sair de casa.",
+      description: "Mais praticidade e cuidado para sua família.",
+    },
+  },
   { src: internetAsset.url, alt: "Internet Bolanet sem limite de velocidade" },
-  { src: tvAsset.url, alt: "Bolanet com 150 canais de TV para toda a família" },
+  {
+    src: "/destaque-tv.webp",
+    alt: "Família no sofá assistindo à televisão com pipoca",
+    copy: {
+      heading: "150 canais de TV",
+      emphasis: "",
+      description: "Filmes, esportes, notícias e programação para toda a família.",
+    },
+  },
 ];
 
 export function HighlightsCarousel() {
@@ -31,13 +51,33 @@ export function HighlightsCarousel() {
           style={{ transform: `translateX(-${current * 100}%)` }}
         >
           {slides.map((slide, index) => (
-            <img
+            <div
               key={slide.src}
-              src={slide.src}
-              alt={slide.alt}
-              fetchPriority={index === 0 ? "high" : "auto"}
-              className="h-full w-full shrink-0 object-cover"
-            />
+              aria-hidden={index !== current}
+              className={slide.copy
+                ? "grid h-full w-full shrink-0 grid-cols-[42%_58%] bg-primary text-primary-foreground sm:grid-cols-[39%_61%]"
+                : "h-full w-full shrink-0"}
+            >
+              {slide.copy && (
+                <div className="relative z-10 flex min-w-0 flex-col justify-center px-3 pb-8 sm:px-8 sm:pb-12 lg:px-14">
+                  <p className="font-display text-[clamp(0.95rem,3.3vw,4rem)] font-black uppercase leading-[1.05]">
+                    {slide.copy.heading}
+                  </p>
+                  {slide.copy.emphasis && (
+                    <p className="mt-1 text-[clamp(0.64rem,1.8vw,1.8rem)] font-extrabold uppercase leading-tight text-highlight sm:mt-3">
+                      {slide.copy.emphasis}
+                    </p>
+                  )}
+                  <p className="mt-1.5 text-[clamp(0.63rem,1.28vw,1.2rem)] leading-snug sm:mt-4">{slide.copy.description}</p>
+                </div>
+              )}
+              <img
+                src={slide.src}
+                alt={slide.alt}
+                fetchPriority={index === 0 ? "high" : "auto"}
+                className={`h-full min-h-0 w-full object-cover ${slide.copy ? "object-right" : ""}`}
+              />
+            </div>
           ))}
         </div>
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-primary/70 to-transparent px-3 pb-3 pt-14 sm:px-7 sm:pb-6">
